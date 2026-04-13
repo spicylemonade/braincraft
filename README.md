@@ -34,7 +34,7 @@ The generated `game.bf` owns:
 - `src/main.rs`: entrypoint
 - `braincraft_protocol.py`: shared constants for generator and host
 - `tools/build_game.py`: Brainfuck code generator
-- `game.bf`: generated Brainfuck gameplay core
+- `game.bf.gz`: compressed generated Brainfuck gameplay core (decompress with `gunzip -k game.bf.gz`)
 - `notes/memory-layout.md`: tape map
 - `notes/engine-protocol.md`: host/BF bridge contract
 
@@ -47,7 +47,13 @@ Python is build tooling only. Running the game does not require Python.
 
 ## Build
 
-The checked-in `game.bf` is ready to run. To regenerate it:
+The repository includes `game.bf.gz` (the compressed Brainfuck core). Decompress it before your first run:
+
+```bash
+gunzip -k game.bf.gz
+```
+
+To regenerate it from scratch instead:
 
 ```bash
 python3 tools/build_game.py
